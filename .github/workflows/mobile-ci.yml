@@ -43,3 +43,19 @@ jobs:
 
       - name: Export web application
         run: npm run export:web
+
+      - name: Install evaluation runner
+        working-directory: evals
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Exercise the exported customer journey
+        run: |
+          python3 ../evals/serve-export.py &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl --fail --retry 12 --retry-connrefused --retry-delay 1 http://127.0.0.1:8081/login -o /dev/null
+          npm --prefix ../evals run mobile
+          npm --prefix ../evals run admin
+          npm --prefix ../evals run delivery

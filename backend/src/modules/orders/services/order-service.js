@@ -25,11 +25,7 @@ export async function create_order(
   customer_id,
   { items, total, payment_method, fulfillment_method, delivery_address, delivery_fee, coupon_code, discount_amount }
 ) {
-  // Stock is taken before the order exists, all or nothing, so a short item never leaves a half-made order behind.
-  await change_order_stock(tenant_id, items, -1);
-  let order;
-  try {
-    order = await save_order({
+  const order = await save_order({
     id: randomUUID(),
     tenant_id,
     customer_id,
@@ -47,11 +43,7 @@ export async function create_order(
     delivery_code: fulfillment_method === 'delivery' ? create_delivery_code() : null,
     coupon_code: coupon_code ?? null,
     discount_amount: discount_amount ?? 0
-    });
-  } catch (err) {
-    await change_order_stock(tenant_id, items, 1).catch(() => undefined);
-    throw err;
-  }
+  });
   await process_payment(order, payment_method);
   // A failed notification must not fail an order the customer has already placed.
   await notify_order_placed(tenant_id, order).catch((err) => console.warn('Order notification failed:', err?.message || err));

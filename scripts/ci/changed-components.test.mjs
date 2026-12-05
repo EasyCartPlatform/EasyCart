@@ -15,3 +15,6 @@ test('mobile uses the mobile-app directory', () => {
 test('shared CI changes exercise all workflows', () => {
   assert.deepEqual(affected_components(['.github/workflows/ci.yml']), { backend: true, frontend: true, mobile: true });
 });
+test('eval changes exercise the exported mobile journey', () => {
+  assert.deepEqual(affected_components(['evals/run.mjs']), { backend: false, frontend: false, mobile: true });
+});

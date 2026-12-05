@@ -1,3 +1,4 @@
+import { reserve_and_insert } from './checkout-transaction.js';
 // Reads and writes order rows for whichever database is configured.
 import { get_supabase } from '../../../platform/db/db.js';
 import { DB_PROVIDER } from '../../../env.js';
@@ -22,18 +23,8 @@ export async function find_order_by_id_for_customer(id, customer_id) {
   return Order.findOne({ id, customer_id }).lean();
 }
 
-async function insert_order(order) {
-  if (DB_PROVIDER === 'supabase') {
-    const { data, error } = await get_supabase().from('orders').insert([order]).select().single();
-    if (error) throw error;
-    return data;
-  }
-  const created = await Order.create(order);
-  return created.toObject();
-}
-
 export async function save_order(order) {
-  const saved = await insert_order(order);
+  const saved = await reserve_and_insert(order);
   publish_order_change(saved);
   return saved;
 }

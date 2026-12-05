@@ -1,0 +1,16 @@
+{
+  "name": "easycart-evals",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "full": "node full.mjs",
+    "mobile": "node run.mjs mobile",
+    "admin": "node run.mjs admin",
+    "delivery": "node run.mjs delivery",
+    "load": "node run.mjs load",
+    "start": "node studio.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.60.0"
+  }
+}

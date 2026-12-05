@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EasyCart · Eval studio</title><link rel="stylesheet" href="/studio.css"></head>
+<body>
+<div class="masthead"><div class="mast-inner"><a class="wordmark" href="#overview"><b aria-hidden="true">e</b>Eval Studio</a><span class="project">EasyCart</span><button id="settings">AI settings</button><span id="connection">Connecting</span></div></div>
+<main>
+<section id="overview">
+<h1>Test workspace</h1>
+<section class="batch-panel"><div class="bar"><div><h2>Full test suite</h2><small>9 role and viewport runs · 3 load profiles · backend unit and database tests</small></div><button class="primary" id="runAll" disabled>Run full suite</button></div><p id="batchStatus" role="status"></p><div id="batchResults"></div></section>
+<div class="suite-grid">
+<a class="suite-card mobile-card" href="#mobile">
+<div class="suite-art devices" aria-hidden="true"><div class="back-device"></div><div class="front-device"><i></i><b></b><b></b><em></em></div></div>
+<div class="suite-caption"><small>Expo Web · Playwright</small><h2>Customer</h2><p>Follow sign-in and registration on the live phone screen.</p><strong>Open customer suite ↗</strong></div></a>
+<a class="suite-card" href="#admin"><div class="suite-caption"><small>Expo Web · Fixture data</small><h2>Admin</h2><p>Inspect the user directory, search and empty results.</p><strong>Open admin suite ↗</strong></div></a>
+<a class="suite-card" href="#delivery"><div class="suite-caption"><small>Expo Web · Onboarding</small><h2>Delivery</h2><p>Check partner registration, application requirements and sign-in.</p><strong>Open delivery suite ↗</strong></div></a>
+<a class="suite-card load-card" href="#load">
+<div class="suite-art load-art" aria-hidden="true"><div class="rack"><i></i><i></i><i></i></div></div>
+<div class="suite-caption"><small>Local API · HTTP</small><h2>Backend load</h2><p>Inspect response times, failed requests and the p95 budget.</p><strong>Open backend suite ↗</strong></div></a>
+</div>
+<section class="overview-plan"><h2>Customer test cases</h2><ol id="caseIndex"></ol></section>
+</section>
+<section id="suiteWorkspace" hidden>
+<div class="suite-links"><a href="#overview">← All suites</a><nav aria-label="Switch suite"><a href="#mobile">Customer</a><a href="#admin">Admin</a><a href="#delivery">Delivery</a><a href="#load">Backend load</a></nav></div>
+<div class="title"><div><h1 id="title">Mobile journey</h1><p id="description"></p></div><button id="start" disabled>▶ &nbsp; Run suite</button></div>
+<section class="config" aria-label="Run configuration"><div><h2>Run configuration</h2><small id="profileHelp"></small></div><div class="choices" id="choices" role="group" aria-label="Next run profile"></div></section>
+<div class="metrics" id="metrics"></div>
+<div class="work"><section class="panel"><div class="bar"><h2 id="visualTitle"></h2><small id="visualMeta"></small></div>
+<div class="screen-tools"><span id="previewMode"></span><button hidden id="follow">Return to latest screen</button></div><div id="device"><div class="phone"><iframe title="Playwright phone preview" sandbox></iframe><div id="waiting">Waiting for a mobile run</div></div></div>
+<section id="gallery" hidden aria-label="Case screenshots"><div class="bar"><h2>Case screenshots</h2><small id="shotCount"></small></div><div id="shots"></div></section>
+<div id="plot" hidden><div class="axis">Response time (ms)</div><div id="chart"></div><div class="legend"><span>● Passed</span><span>● Failed</span><small>Request completion order →</small></div><details class="requests"><summary>Inspect individual requests</summary><table><thead><tr><th>Request</th><th>HTTP</th><th>Latency</th><th>Result</th></tr></thead><tbody id="requests"></tbody></table></details></div></section>
+<div><section class="panel"><div class="bar"><h2>Execution timeline</h2><small id="status" role="status"></small></div><progress id="progress" aria-label="Completed suite steps"></progress><div id="steps"></div></section>
+<section class="panel"><div class="bar"><h2>Run insights</h2><small>Local rules</small></div><p id="insight"></p><details hidden id="debug"><summary>Error details</summary><pre></pre></details></section></div></div>
+<section class="panel history"><div class="bar"><h2>Run history</h2><button id="export" disabled>↓ Export selected run</button></div><div id="history"></div></section>
+</section></main><dialog><form method="dialog"><h2>AI settings</h2><p>Keep an optional provider key in this tab for a future AI integration. Run insights currently use local rules.</p><label for="key">API key</label><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Enter API key"><p id="keyStatus"></p><div class="actions"><button value="clear">Clear key</button><button value="cancel">Cancel</button><button value="save" class="primary">Save for this tab</button></div></form></dialog><script type="module" src="/studio.js"></script></body></html>

@@ -51,6 +51,7 @@ Do not build store creation, products, or anything from Phase 2+ inside this pha
 - Initialize `backend/` (Node.js, Express, JavaScript ES Modules) and `frontend/` (React, TypeScript, Tailwind, React Router).
 - Set up JS/TS configs, linting, and the layered folder structure from `skill.md`: `routes/ → middleware/ → controllers/ → services/ → db` (add `repositories/` once a feature actually needs one).
 - Set up the database connection (`DB_PROVIDER=mongodb` or `DB_PROVIDER=supabase` in `.env`, see `.env.example`).
+- Before deploying checkout, apply `backend/migrations/012-atomic-checkout.sql` to existing and fresh Supabase databases after schema setup. MongoDB checkout requires a replica set (including single-node development replica sets) or a sharded cluster for transactions.
 - Set up environment variable loading; no secrets committed.
 - Verify: backend boots, connects to the configured database, health check route responds and returns 503 if the database is unreachable.
 

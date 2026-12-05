@@ -34,3 +34,35 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 7
+
+  checkout:
+    name: Checkout transaction regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: checkout_test
+          POSTGRES_DB: checkout_ci
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 2s --health-timeout 3s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGDATABASE: checkout_ci
+      PGPASSWORD: checkout_test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up disposable Supabase schema and test rollback
+        working-directory: backend
+        run: |
+          psql -v ON_ERROR_STOP=1 <<'SQL'
+          create role anon;
+          create role authenticated;
+          create role service_role;
+          create schema storage;
+          create table storage.objects (bucket_id text);
+          create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint);
+          SQL
+          psql -v ON_ERROR_STOP=1 -f supabase-setup.sql -f migrations/012-atomic-checkout.sql -f tests/sql/checkout-rollback.sql

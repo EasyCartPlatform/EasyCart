@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 export function affected_components(files) {
   const shared = files.some((file) => /^(\.github\/|scripts\/ci\/|skill\.md$)/.test(file));
   return Object.fromEntries(['backend', 'frontend', 'mobile'].map((app) => [
-    app, shared || files.some((file) => file.startsWith(`${app === 'mobile' ? 'mobile-app' : app}/`))
+    app, shared || (app === 'mobile' && files.some((file) => file.startsWith('evals/'))) || files.some((file) => file.startsWith(`${app === 'mobile' ? 'mobile-app' : app}/`))
   ]));
 }
 
